@@ -38,7 +38,7 @@ async def route_fonts(route):
     if url.startswith("https://fonts.local/"):
         key = url.rsplit("/", 1)[1].replace(".woff2", "")
         return await route.fulfill(status=200, content_type="font/woff2", body=open(FONT_FILES[key], "rb").read())
-    if url.startswith("http://localhost") or url.startswith("file:") or url.startswith("data:"):
+    if url.startswith("http://localhost") or "ryvelle.pages.dev" in url or url.startswith("file:") or url.startswith("data:"):
         return await route.continue_()
     return await route.abort()
 
@@ -114,6 +114,7 @@ async def video(b, base, out, v):
     await p.wait_for_timeout(500)
     await do_actions(p, v["steps"])
     await p.wait_for_timeout(600)
+    t_end = time.time()
     await cdp.send("Page.stopScreencast")
     await ctx.close()
     # write frames with real timing, resample to 30fps
@@ -121,7 +122,7 @@ async def video(b, base, out, v):
     lines = []
     for i, (t, data) in enumerate(frames):
         fn = os.path.join(tmp, f"{i:05d}.jpg"); open(fn, "wb").write(base64.b64decode(data))
-        dur = (frames[i + 1][0] - t) if i + 1 < len(frames) else 0.05
+        dur = (frames[i + 1][0] - t) if i + 1 < len(frames) else max(0.05, t_end - t)
         lines += [f"file '{fn}'", f"duration {max(dur, 0.001):.4f}"]
     lines.append(f"file '{fn}'")
     open(tmp + ".txt", "w").write("\n".join(lines))

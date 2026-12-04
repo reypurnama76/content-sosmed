@@ -1,0 +1,25 @@
+{"base":"http://localhost:8181/","out":"/home/claude/work/feed/cap/ryeo",
+"shots":[
+ {"name":"d-hero","device":"desktop","path":"","load_wait":3500},
+ {"name":"d-lens","device":"desktop","path":"","target":"#lens","offset":400},
+ {"name":"d-inside","device":"desktop","path":"","target":"#inside","offset":900},
+ {"name":"d-straps","device":"desktop","path":"","target":"#straps","offset":0},
+ {"name":"d-day","device":"desktop","path":"","target":"#day","offset":0},
+ {"name":"d-window","device":"desktop","path":"","target":"#window","offset":300},
+ {"name":"d-specs","device":"desktop","path":"","target":"#specs","offset":-40},
+ {"name":"d-close","device":"desktop","path":"","target":"#close","offset":0},
+ {"name":"t-hero","device":"tablet","path":"","load_wait":3500},
+ {"name":"t-straps","device":"tablet","path":"","target":"#straps","offset":0},
+ {"name":"t-inside","device":"tablet","path":"","target":"#inside","offset":700},
+ {"name":"m-hero","device":"mobile","path":"","load_wait":3500},
+ {"name":"m-lens","device":"mobile","path":"","target":"#lens","offset":300},
+ {"name":"m-straps","device":"mobile","path":"","target":"#straps","offset":0},
+ {"name":"m-inside","device":"mobile","path":"","target":"#inside","offset":600},
+ {"name":"m-specs","device":"mobile","path":"","target":"#specs","offset":-20}
+],
+"videos":[
+ {"name":"v-d-hero","device":"desktop","path":"","load_wait":1200,"steps":[["wait",2500],["wheel",1600,4500]]},
+ {"name":"v-d-inside","device":"desktop","path":"","steps":[["js","window.scrollTo(0, document.querySelector('#inside').getBoundingClientRect().top+window.scrollY)",1800],["wheel",2600,6500]]},
+ {"name":"v-d-straps","device":"desktop","path":"","steps":[["js","window.scrollTo(0, document.querySelector('#straps').getBoundingClientRect().top+window.scrollY)",1800],["click",".sw:nth-of-type(2)",1500],["click",".sw:nth-of-type(3)",1500],["click",".sw:nth-of-type(1)",1500]]},
+ {"name":"v-m-hero","device":"mobile","path":"","load_wait":1200,"steps":[["wait",2200],["wheel",1800,5000]]}
+]}
